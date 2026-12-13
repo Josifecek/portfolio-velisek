@@ -17,6 +17,13 @@ gsap.registerPlugin(ScrollTrigger);
     toggleClass: { targets: 'body', className: 'dark' }
     });
 
+    // blur pozadí navigace po odscrollování
+    ScrollTrigger.create({
+      start: 10,
+      end: 'max',
+      toggleClass: { targets: '.navbar', className: 'scrolled' }
+    });
+
     // odkrytí obrázků
     document.querySelectorAll('.reveal').forEach((box) => {
     const delay = parseFloat(box.dataset.delay) || 0;
@@ -41,6 +48,66 @@ gsap.registerPlugin(ScrollTrigger);
         ease: 'none',
         scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true }
       });
+    });
+
+    // layout-4 – zvětšení menšího boxu po najetí myší
+    const canHover = window.matchMedia('(hover: hover) and (min-width: 481px)');
+    const GOLDEN = 1.618;
+
+    // poměr stran obsahu boxu (obrázek nebo video)
+    const mediaRatio = (box) => {
+      const media = box.querySelector('img, video');
+      if (!media) return 0;
+      const w = media.naturalWidth || media.videoWidth;
+      const h = media.naturalHeight || media.videoHeight;
+      return w && h ? w / h : 0;
+    };
+
+    document.querySelectorAll('.layout-4 .col-gr').forEach((row) => {
+      const isInverse = row.classList.contains('inverse');
+      const smallBox = isInverse ? row.firstElementChild : row.lastElementChild;
+      const bigBox = isInverse ? row.lastElementChild : row.firstElementChild;
+
+      smallBox.addEventListener('mouseenter', () => {
+        if (!canHover.matches || row.classList.contains('is-expanded')) return;
+
+        const rowHeight = row.offsetHeight;
+        const totalWidth = smallBox.offsetWidth + bigBox.offsetWidth;
+        const smallWidth = totalWidth / (1 + GOLDEN);
+        const bigWidth = totalWidth - smallWidth;
+
+        // šířka obsahu při výšce řádku, max. šířka většího boxu
+        const targetWidth = Math.min(rowHeight * mediaRatio(smallBox), bigWidth);
+        if (targetWidth <= smallWidth + 1) return;
+
+        // převod na fr ve stejném měřítku jako výchozí 1.618fr / 1fr (kvůli plynulé animaci)
+        const toFr = (width) => (width / totalWidth) * (1 + GOLDEN);
+        const targetFr = toFr(targetWidth);
+        const restFr = toFr(totalWidth - targetWidth);
+        row.style.setProperty('--col-first', `${isInverse ? targetFr : restFr}fr`);
+        row.style.setProperty('--col-second', `${isInverse ? restFr : targetFr}fr`);
+        row.style.height = `${rowHeight}px`;
+        row.classList.add('is-expanded');
+      });
+
+      smallBox.addEventListener('mouseleave', () => {
+        row.classList.remove('is-expanded');
+      });
+
+      row.addEventListener('transitionend', (e) => {
+        if (e.target === row && !row.classList.contains('is-expanded')) {
+          row.style.removeProperty('--col-first');
+          row.style.removeProperty('--col-second');
+          row.style.height = '';
+        }
+      });
+    });
+
+    // videa – nepřetržité přehrávání bez možnosti zastavit
+    document.querySelectorAll('.video-fill').forEach((video) => {
+      const play = () => video.play().catch(() => {});
+      video.addEventListener('pause', play);
+      video.addEventListener('canplay', play, { once: true });
     });
 
     MouseFollower.registerGSAP(gsap);

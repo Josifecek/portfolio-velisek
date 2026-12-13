@@ -7,6 +7,11 @@ $primary-white: #f8f9fa;
 $breakpoint-mobile: 480px;
 $breakpoint-tablet: 768px;
 
+$navbar-blur: 16px;
+$navbar-bg-alpha: 0.6;
+
+$layout-4-transition: 600ms cubic-bezier(0.65, 0, 0.35, 1);
+
 $container-max: 1470px;
 $container-md: 1230px;
 $design-viewport: 1920px;
@@ -46,7 +51,31 @@ body{
 }
 
 .parallax img {
-  height: 116%; 
+  height: 116%;
+}
+
+.video-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+
+  &.is-square {
+    aspect-ratio: 1 / 1;
+  }
+
+  &.is-portrait {
+    aspect-ratio: 548 / 910;
+  }
+
+  &.is-wide {
+    aspect-ratio: 1470 / 910;
+  }
+
+  &::-webkit-media-controls {
+    display: none !important;
+  }
 }
 
 .mf-cursor {
@@ -120,6 +149,17 @@ body{
   height: 100%;
 }
 
+.layout-4 {
+  .col-gr {
+    grid-template-rows: minmax(0, 1fr);
+    transition: grid-template-columns $layout-4-transition;
+
+    &.is-expanded {
+      grid-template-columns: minmax(0, var(--col-first)) minmax(0, var(--col-second));
+    }
+  }
+}
+
 .r-12 {
   border-radius: fluid(8, 12);
 }
@@ -161,6 +201,16 @@ p {
 
     }
   }
+
+  &.scrolled {
+    background-color: rgba($color: $primary-white, $alpha: $navbar-bg-alpha);
+    -webkit-backdrop-filter: blur($navbar-blur);
+    backdrop-filter: blur($navbar-blur);
+
+    .dark & {
+      background-color: rgba($color: $primary-black, $alpha: $navbar-bg-alpha);
+    }
+  }
 }
 
 .button-outline {
@@ -173,12 +223,20 @@ p {
   color: $primary-black;
   border: 1px solid $primary-black;
   width: fit-content;
-  mix-blend-mode: difference;
   background-color: rgba($color: $primary-black, $alpha: 0);
   transition: all 300ms;
 
   &:hover {
     background-color: rgba($color: $primary-black, $alpha: 0.1);
+  }
+
+  .dark & {
+    color: $primary-white;
+    border-color: $primary-white;
+
+    &:hover {
+      background-color: rgba($color: $primary-white, $alpha: 0.1);
+    }
   }
 }
 
