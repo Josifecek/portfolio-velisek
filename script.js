@@ -104,11 +104,37 @@ gsap.registerPlugin(ScrollTrigger);
     });
 
     // videa – nepřetržité přehrávání bez možnosti zastavit
-    document.querySelectorAll('.video-fill').forEach((video) => {
-      const play = () => video.play().catch(() => {});
-      video.addEventListener('pause', play);
-      video.addEventListener('canplay', play, { once: true });
+    const videos = document.querySelectorAll('.video-fill');
+    const visibleVideos = new Set();
+
+    const keepPlaying = (video) => {
+      if (video.ended || video.currentTime >= video.duration - 0.05) {
+        video.currentTime = 0;
+      }
+      if (video.paused) {
+        video.play().catch(() => {});
+      }
+    };
+
+    // přehrávat jen videa na obrazovce (iOS videa mimo obrazovku samo zastavuje)
+    const videoObserver = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) {
+          visibleVideos.add(target);
+          keepPlaying(target);
+        } else {
+          visibleVideos.delete(target);
+        }
+      });
     });
+
+    videos.forEach((video) => {
+      video.addEventListener('ended', () => keepPlaying(video));
+      videoObserver.observe(video);
+    });
+
+    // pojistka pro iOS – pravidelná kontrola, jestli se viditelné video nezastavilo
+    setInterval(() => visibleVideos.forEach(keepPlaying), 500);
 
     MouseFollower.registerGSAP(gsap);
     const cursor = new MouseFollower({
