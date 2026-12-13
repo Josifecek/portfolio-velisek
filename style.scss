@@ -194,6 +194,11 @@ p {
     .logo {
       height: fluid(12, 14);
       width: auto;
+      transition: filter 300ms;
+
+      .dark & {
+        filter: brightness(0) invert(1);
+      }
     }
 
     .icon {
@@ -221,6 +226,7 @@ p {
   border-radius: 64px;
   line-height: 100%;
   color: $primary-black;
+  text-decoration: none;
   border: 1px solid $primary-black;
   width: fit-content;
   background-color: rgba($color: $primary-black, $alpha: 0);

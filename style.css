@@ -217,7 +217,7 @@ hr {
 h6, .h6, h5, .h5, h4, .h4, h3, .h3, h2, .h2, h1, .h1 {
   margin-top: 0;
   margin-bottom: 0.5rem;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.2;
   color: var(--bs-heading-color);
 }
@@ -12022,6 +12022,10 @@ p {
 .navbar .navbar-inner .logo {
   height: clamp(12px, 11.2px + 0.1904761905vw, 14px);
   width: auto;
+  transition: filter 300ms;
+}
+.dark .navbar .navbar-inner .logo {
+  filter: brightness(0) invert(1);
 }
 .navbar .navbar-inner .icon {
   width: clamp(24px, 20.8px + 0.7619047619vw, 32px);
@@ -12043,9 +12047,9 @@ p {
   border-radius: 64px;
   line-height: 100%;
   color: #212529;
+  text-decoration: none;
   border: 1px solid #212529;
   width: fit-content;
-  text-decoration: none;
   background-color: rgba(33, 37, 41, 0);
   transition: all 300ms;
 }
