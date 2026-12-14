@@ -54,6 +54,33 @@ body{
   height: 116%;
 }
 
+.client-note {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 80px;
+    background: linear-gradient(to top, rgba($color: #000, $alpha: 0.5), rgba($color: #000, $alpha: 0));
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &::after {
+    content: attr(data-client);
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    font-size: fluid(14, 16);
+    font-weight: 500;
+    line-height: 1.2;
+    color: #fff;
+    pointer-events: none;
+    z-index: 2;
+  }
+}
+
 .video-fill {
   display: block;
   width: 100%;
