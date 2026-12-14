@@ -11893,26 +11893,18 @@ body.dark {
 .client-note {
   position: relative;
 }
-.client-note::before {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 80px;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));
-  pointer-events: none;
-  z-index: 1;
-}
 .client-note::after {
   content: attr(data-client);
   position: absolute;
-  left: 16px;
-  bottom: 16px;
+  inset: auto 0 0 0;
+  padding: 44px 16px 16px;
   font-size: clamp(14px, 13.2px + 0.1904761905vw, 16px);
   font-weight: 500;
   line-height: 1.2;
   color: #fff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));
   pointer-events: none;
-  z-index: 2;
+  z-index: 1;
 }
 
 .video-fill {
